@@ -1,0 +1,24 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Components">
+<g id="Section / Brand &#38; platform">
+<g id="Items">
+<g id="App icon">
+<g id="App icon_2" clip-path="url(#clip0_71_4003)">
+<path id="Vector" d="M86.4 0H33.6C15.0432 0 0 15.0432 0 33.6V86.4C0 104.957 15.0432 120 33.6 120H86.4C104.957 120 120 104.957 120 86.4V33.6C120 15.0432 104.957 0 86.4 0Z" fill="#3A5BFF"/>
+<path id="Vector_2" d="M52.7998 26.4V74.4C52.7998 78.2191 54.3169 81.8818 57.0175 84.5823C59.718 87.2829 63.3807 88.8 67.1998 88.8H76.7998" stroke-width="14.4" stroke-linecap="round" stroke="white"/>
+<g id="Vector_3">
+<path d="M31.2002 45.6L69.6002 56.4Z" fill="black"/>
+<path d="M31.2002 45.6L69.6002 56.4" stroke-width="14.4" stroke-linecap="round" stroke="white"/>
+</g>
+<path id="Vector_4" d="M87.6002 69.6C92.2394 69.6 96.0002 65.8392 96.0002 61.2C96.0002 56.5608 92.2394 52.8 87.6002 52.8C82.961 52.8 79.2002 56.5608 79.2002 61.2C79.2002 65.8392 82.961 69.6 87.6002 69.6Z" fill="white"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_71_4003">
+<rect width="120" height="120" fill="white"/>
+</clipPath>
+</defs>
+</svg>

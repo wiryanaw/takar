@@ -1,0 +1,82 @@
+/* Takar design tokens. Source: Figma "Takar" design system (71:4003) and DESIGN.md.
+   Always use a variable, never a raw hex, in component CSS. */
+
+
+:root {
+  /* Colour */
+  --bg-default: #ffffff;
+  --bg-inverse: #0b0b0f;
+  --bg-selected: rgb(11 11 15 / 0.06);
+  --border-default: #ecedf0;
+  --border-strong: #d9dbe1;
+  --text-primary: #0b0b0f;
+  --text-secondary: #6a6f7d;
+  --text-tertiary: #9ca1ae;
+  --text-inverse: #ffffff;
+  --accent-default: #3a5bff;
+  --accent-subtle: #ebefff;
+  --status-error-fg: #d92d20;
+  --status-success-fg: #12a150;
+  --status-success-subtle: #e7f8f0;
+  --status-success-text: #0e7a46;
+  --palette-green-50: #e7f8f0;
+  --palette-yellow-50: #fff7db;
+  --palette-purple-50: #f2edff;
+  --palette-red-50: #ffedeb;
+  --palette-red-600: #d93a2b;
+  --scrim: rgb(10 10 15 / 0.5);
+  --toggle-off: #e5e6ea;
+  --tick: #d5d8e0;
+  --dot: rgb(58 91 255 / 0.28);
+
+  /* Gradients (fixed set, see DESIGN.md §4) */
+  --grad-goal: linear-gradient(151deg, #e5484d 0%, #ff8a6b 71%);
+  --grad-recap: linear-gradient(90deg, #fff1e5 0%, #ffe8f0 100%);
+  --grad-setup: linear-gradient(180deg, #f3f5ff 0%, #ffffff 100%);
+
+  /* Shadow: floating elements only */
+  --shadow-float: 0 8px 24px rgb(10 13 26 / 0.1), 0 1px 3px rgb(10 13 26 / 0.06);
+  --shadow-sheet: 0 -6px 20px rgb(10 13 26 / 0.06);
+  --shadow-knob: 0 3px 8px rgb(0 0 0 / 0.15), 0 1px 1px rgb(0 0 0 / 0.06);
+
+  /* Radius */
+  --r-pill: 999px;
+  --r-card: 24px;
+  --r-card-l: 28px;
+  --r-tile: 20px;
+  --r-input: 14px;
+  --r-sheet: 28px;
+
+  /* Layout */
+  --pad: 16px;
+  --tabbar-h: 64px;
+  --tabbar-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  --nav-clearance: 178px;
+
+  /* Motion (Emil Kowalski curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-press: 160ms;
+  --dur-fast: 200ms;
+  --dur-base: 250ms;
+  --dur-sheet: 480ms;
+  --dur-sheet-exit: 300ms;
+  --dur-toast: 400ms;
+}
+
+/* Type styles (letter spacing in % of size) */
+.t-display-xl { font-size: 64px; line-height: 64px; font-weight: 600; letter-spacing: -0.03em; }
+.t-display-l { font-size: 40px; line-height: 44px; font-weight: 600; letter-spacing: -0.02em; }
+.t-title { font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -0.02em; }
+.t-heading { font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.t-body-l { font-size: 18px; line-height: 28px; font-weight: 400; letter-spacing: -0.005em; }
+.t-body-strong { font-size: 16px; line-height: 22px; font-weight: 500; letter-spacing: -0.005em; }
+.t-body { font-size: 16px; line-height: 22px; font-weight: 400; letter-spacing: -0.005em; }
+.t-label { font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.003em; }
+.t-caption { font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0; }
+
+.c-secondary { color: var(--text-secondary); }
+.c-tertiary { color: var(--text-tertiary); }
+.c-accent { color: var(--accent-default); }
+.c-error { color: var(--status-error-fg); }

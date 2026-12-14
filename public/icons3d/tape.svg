@@ -1,0 +1,54 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icons &#226;&#128;&#148; 3D">
+<g id="Colour 3D icons">
+<g id="sets">
+<g id="Icon 3D / Tape measure">
+<g id="Size=XL">
+<g id="Artwork">
+<g id="extended-tape">
+<path id="Vector" d="M47.1875 42.5H72.1875V54.0625H47.1875V42.5Z" fill="url(#paint0_linear_71_4003)" stroke-width="0.46875" stroke="#DBBD75"/>
+<path id="Vector_2" d="M53.4375 43.4375H70.9375" stroke-width="0.9375" stroke-linecap="round" stroke="#FFFBE9"/>
+<path id="Vector_3" d="M55.625 45.625V50M59.0625 45.625V47.8125M62.5 45.625V50M65.9375 45.625V47.8125M69.375 45.625V50" stroke-width="0.78125" stroke-linecap="round" stroke="#7E704E"/>
+<path id="Vector_4" d="M71.875 41.5625H73.4375C74.2708 41.5625 74.6875 41.9792 74.6875 42.8125V54.0625C74.6875 54.8958 74.2708 55.3125 73.4375 55.3125H71.5625V52.8125H72.5V44.0625H71.875V41.5625Z" fill="url(#paint1_linear_71_4003)" stroke-width="0.3125" stroke-linejoin="round" stroke="#8295A2"/>
+</g>
+<g id="yellow-case">
+<path id="Vector_5" d="M21.25 16.5625H39.375C48.125 16.5625 52.5 20.9375 52.5 29.6875V52.5C52.5 60.625 48.4375 64.6875 40.3125 64.6875H20.9375C12.6042 64.6875 8.4375 60.5208 8.4375 52.1875V29.6875C8.4375 20.9375 12.7083 16.5625 21.25 16.5625Z" fill="url(#paint2_linear_71_4003)" stroke-width="0.46875" stroke="#E8AC2D"/>
+<path id="Vector_6" d="M12.1875 33.75V30C12.1875 23.75 15.3125 20.625 21.5625 20.625H37.1875" stroke-width="1.875" stroke-linecap="round" stroke="#FFF1AC"/>
+<path id="Vector_7" opacity="0.45" d="M48.4375 51.875C48.4375 57.7083 45.625 60.625 40 60.625H22.1875" stroke-width="1.25" stroke-linecap="round" stroke="#E6A421"/>
+</g>
+<g id="red-button">
+<path id="Vector_8" d="M30.9375 52.8125C37.1507 52.8125 42.1875 47.7757 42.1875 41.5625C42.1875 35.3493 37.1507 30.3125 30.9375 30.3125C24.7243 30.3125 19.6875 35.3493 19.6875 41.5625C19.6875 47.7757 24.7243 52.8125 30.9375 52.8125Z" fill="#E4A52B"/>
+<path id="Vector_9" d="M30.625 50.625C36.8382 50.625 41.875 45.5882 41.875 39.375C41.875 33.1618 36.8382 28.125 30.625 28.125C24.4118 28.125 19.375 33.1618 19.375 39.375C19.375 45.5882 24.4118 50.625 30.625 50.625Z" fill="#FFE28B"/>
+<path id="Vector_10" d="M30.625 49.0625C35.8027 49.0625 40 44.8652 40 39.6875C40 34.5098 35.8027 30.3125 30.625 30.3125C25.4473 30.3125 21.25 34.5098 21.25 39.6875C21.25 44.8652 25.4473 49.0625 30.625 49.0625Z" fill="url(#paint3_radial_71_4003)" stroke-width="0.3125" stroke="#E44E43"/>
+<path id="Vector_11" opacity="0.85" d="M24.375 37.1875C25.4167 34.4792 27.5 33.125 30.625 33.125" stroke-width="1.40625" stroke-linecap="round" stroke="#FFB6A5"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_71_4003" x1="-2.92901e-06" y1="42.5" x2="-2.92901e-06" y2="54.0625" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF7D8"/>
+<stop offset="0.55" stop-color="#FFE9AB"/>
+<stop offset="1" stop-color="#EACD84"/>
+</linearGradient>
+<linearGradient id="paint1_linear_71_4003" x1="70.625" y1="42.5" x2="74.6875" y2="54.375" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DFE7EB"/>
+<stop offset="0.5" stop-color="#A6B5C0"/>
+<stop offset="1" stop-color="#768A99"/>
+</linearGradient>
+<linearGradient id="paint2_linear_71_4003" x1="14.375" y1="17.8125" x2="48.4375" y2="63.75" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE985"/>
+<stop offset="0.42" stop-color="#FFD345"/>
+<stop offset="0.8" stop-color="#F7B925"/>
+<stop offset="1" stop-color="#EBA01C"/>
+</linearGradient>
+<radialGradient id="paint3_radial_71_4003" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(27.25 35) scale(15)">
+<stop stop-color="#FF9283"/>
+<stop offset="0.5" stop-color="#FF6058"/>
+<stop offset="1" stop-color="#DA383B"/>
+</radialGradient>
+</defs>
+</svg>

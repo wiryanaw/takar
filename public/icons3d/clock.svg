@@ -1,0 +1,78 @@
+<svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Icons &#226;&#128;&#148; 3D">
+<g id="Colour 3D icons">
+<g id="sets">
+<g id="Icon 3D / Clock">
+<g id="Size=XL">
+<g id="Artwork">
+<g id="feet">
+<path id="Vector" d="M23.75 62.1875C22.0833 64.0625 20.9375 66.5625 20.3125 69.6875C19.8958 71.1458 20.5208 72.0833 22.1875 72.5C23.4375 72.9167 24.4792 72.3958 25.3125 70.9375L29.0625 65.625L23.75 62.1875Z" fill="#4BAADB"/>
+<path id="Vector_2" d="M50.9375 65.625L54.6875 70.9375C55.5208 72.3958 56.5625 72.9167 57.8125 72.5C59.4792 72.0833 60.1042 71.1458 59.6875 69.6875C59.0625 66.5625 57.9167 64.0625 56.25 62.1875L50.9375 65.625Z" fill="#4BAADB"/>
+</g>
+<g id="top-button">
+<path id="Vector_3" d="M37.8125 20.3125V15C37.8125 13.9583 38.5417 13.4375 40 13.4375C41.4583 13.4375 42.1875 13.9583 42.1875 15V20.3125H37.8125Z" fill="#57B4E3"/>
+<path id="Vector_4" d="M36.875 12.5C36.875 11.4583 37.3958 10.9375 38.4375 10.9375H41.5625C42.6042 10.9375 43.125 11.4583 43.125 12.5V13.75C43.125 14.5833 42.6042 15 41.5625 15H38.4375C37.3958 15 36.875 14.5833 36.875 13.75V12.5Z" fill="#B2E8FC"/>
+</g>
+<g id="left-bell">
+<path id="Vector_5" d="M24.376 20.3125L27.501 25.3125" stroke-width="3.4375" stroke-linecap="round" stroke="#60B3DA"/>
+<path id="Vector_6" d="M14.376 19.375C12.1885 14.6875 14.6885 9.37503 19.6885 7.81253C24.6885 5.93753 30.001 8.43753 31.251 13.4375C31.6677 14.4792 31.3552 15.3125 30.3135 15.9375L17.1885 21.875C15.9385 22.5 15.001 21.6667 14.376 19.375Z" fill="url(#paint0_linear_71_4003)"/>
+<path id="Vector_7" d="M16.251 14.375C17.501 11.25 19.7926 9.79167 23.126 10" stroke-width="1.5625" stroke-linecap="round" stroke="#FFF4B5"/>
+</g>
+<g id="right-bell">
+<path id="Vector_8" d="M55.626 20.3125L52.501 25.3125" stroke-width="3.4375" stroke-linecap="round" stroke="#60B3DA"/>
+<path id="Vector_9" d="M48.7508 13.4375C50.0008 8.43753 55.3133 5.93753 60.3133 7.81253C65.3133 9.37503 67.8133 14.6875 65.6258 19.375C65.0008 21.6667 64.0633 22.5 62.8133 21.875L49.6883 15.9375C48.6467 15.3125 48.3342 14.4792 48.7508 13.4375Z" fill="url(#paint1_linear_71_4003)"/>
+<path id="Vector_10" d="M52.501 11.5625C55.2093 9.6875 57.9176 9.6875 60.626 11.5625" stroke-width="1.5625" stroke-linecap="round" stroke="#FFF4B5"/>
+</g>
+<g id="clock-body">
+<path id="Vector_11" d="M40 70C54.6701 70 66.5625 58.1076 66.5625 43.4375C66.5625 28.7674 54.6701 16.875 40 16.875C25.3299 16.875 13.4375 28.7674 13.4375 43.4375C13.4375 58.1076 25.3299 70 40 70Z" fill="url(#paint2_linear_71_4003)"/>
+<path id="Vector_12" opacity="0.7" d="M17.5 35C20.3125 26.25 27.8125 20.625 35.9375 19.6875" stroke-width="1.5625" stroke-linecap="round" stroke="#BAECFF"/>
+<path id="Vector_13" d="M40 66.25C52.2538 66.25 62.1875 56.3163 62.1875 44.0625C62.1875 31.8087 52.2538 21.875 40 21.875C27.7462 21.875 17.8125 31.8087 17.8125 44.0625C17.8125 56.3163 27.7462 66.25 40 66.25Z" fill="#4DA9D6"/>
+<path id="Vector_14" d="M40 65C52.2538 65 62.1875 55.0663 62.1875 42.8125C62.1875 30.5587 52.2538 20.625 40 20.625C27.7462 20.625 17.8125 30.5587 17.8125 42.8125C17.8125 55.0663 27.7462 65 40 65Z" fill="url(#paint3_linear_71_4003)"/>
+<path id="Vector_15" d="M40 62.1875C50.5279 62.1875 59.0625 53.6529 59.0625 43.125C59.0625 32.5971 50.5279 24.0625 40 24.0625C29.4721 24.0625 20.9375 32.5971 20.9375 43.125C20.9375 53.6529 29.4721 62.1875 40 62.1875Z" fill="url(#paint4_radial_71_4003)"/>
+</g>
+<g id="dial-marks">
+<path id="Vector_16" d="M40 27.1875V29.0625M55.9375 43.125H54.0625M40 59.0625V57.1875M24.0625 43.125H25.9375" stroke-width="1.5625" stroke-linecap="round" stroke="#B4D9EA"/>
+</g>
+<g id="clock-hands">
+<path id="Vector_17" d="M40 33.125V44.0625L34.6875 53.125" stroke-width="3.125" stroke-linecap="round" stroke-linejoin="round" stroke="#CCDFEA"/>
+<path id="Vector_18" d="M40 32.1875V43.125L34.6875 52.1875" stroke-width="3.125" stroke-linecap="round" stroke-linejoin="round" stroke="url(#paint5_linear_71_4003)"/>
+<path id="Vector_19" d="M40 45.9375C41.5533 45.9375 42.8125 44.6783 42.8125 43.125C42.8125 41.5717 41.5533 40.3125 40 40.3125C38.4467 40.3125 37.1875 41.5717 37.1875 43.125C37.1875 44.6783 38.4467 45.9375 40 45.9375Z" fill="#67BCE5"/>
+<path id="Vector_20" d="M39.375 43.125C39.8928 43.125 40.3125 42.7053 40.3125 42.1875C40.3125 41.6697 39.8928 41.25 39.375 41.25C38.8572 41.25 38.4375 41.6697 38.4375 42.1875C38.4375 42.7053 38.8572 43.125 39.375 43.125Z" fill="#B9E9FA"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<linearGradient id="paint0_linear_71_4003" x1="13.5801" y1="7.19" x2="24.0372" y2="23.9086" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF3AA"/>
+<stop offset="0.45" stop-color="#FFDA65"/>
+<stop offset="1" stop-color="#F0B137"/>
+</linearGradient>
+<linearGradient id="paint1_linear_71_4003" x1="48.5723" y1="7.19" x2="59.0293" y2="23.9086" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFF3AA"/>
+<stop offset="0.45" stop-color="#FFDA65"/>
+<stop offset="1" stop-color="#F0B137"/>
+</linearGradient>
+<linearGradient id="paint2_linear_71_4003" x1="18.125" y1="21.875" x2="60.3125" y2="67.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#99E2FF"/>
+<stop offset="0.48" stop-color="#65C8F4"/>
+<stop offset="1" stop-color="#3298D5"/>
+</linearGradient>
+<linearGradient id="paint3_linear_71_4003" x1="26.875" y1="27.5" x2="53.125" y2="62.1875" gradientUnits="userSpaceOnUse">
+<stop stop-color="#DEF6FF"/>
+<stop offset="1" stop-color="#A0DCF6"/>
+</linearGradient>
+<radialGradient id="paint4_radial_71_4003" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(34.2812 33.5937) scale(32.4062)">
+<stop stop-color="white"/>
+<stop offset="0.7" stop-color="#F8FCFF"/>
+<stop offset="1" stop-color="#E7F2F7"/>
+</radialGradient>
+<linearGradient id="paint5_linear_71_4003" x1="33.75" y1="31.875" x2="43.125" y2="53.125" gradientUnits="userSpaceOnUse">
+<stop stop-color="#68BCE5"/>
+<stop offset="1" stop-color="#328AC0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,71 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--bg-default); color: var(--text-primary); }
+body {
+  font-family: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  font-size: 16px; line-height: 22px; letter-spacing: -0.005em;
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: 'tnum' 0;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-locked { overflow: hidden; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-align: inherit; letter-spacing: inherit; touch-action: manipulation; }
+button:disabled { cursor: default; }
+input, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+img { display: block; }
+a { color: inherit; }
+ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 2px; border-radius: 8px; }
+::selection { background: var(--accent-subtle); }
+
+.num, .wv, .t-display-xl, .t-display-l { font-variant-numeric: tabular-nums; }
+.ellipsis { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: block; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.spin { animation: spin 800ms linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* App column: phone width on any screen. */
+.app { max-width: 480px; margin: 0 auto; min-height: 100dvh; position: relative; padding-top: env(safe-area-inset-top, 0px); }
+.screen { min-height: 100dvh; display: flex; flex-direction: column; }
+.screen--tab { padding-bottom: var(--nav-clearance); }
+.pad { padding-inline: var(--pad); }
+.stack { display: flex; flex-direction: column; }
+.row { display: flex; align-items: center; }
+.grow { flex: 1; }
+.gap-6 { gap: 6px; } .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-14 { gap: 14px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-28 { gap: 28px; }
+.center { text-align: center; align-items: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+.chips--scroll::-webkit-scrollbar { display: none; }
+.footer-actions { margin-top: auto; padding: 16px var(--pad) calc(20px + env(safe-area-inset-bottom, 0px)); display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+.link { color: var(--accent-default); border-radius: 6px; padding: 4px 2px; margin: -4px -2px; transition: opacity var(--dur-fast) ease; }
+.link:active { opacity: 0.6; }
+
+/* ---------- Page transitions (View Transitions API) ----------
+   Push: new screen slides in from the right over the old one, which shifts a little left.
+   Back: the reverse, a touch faster. Reduced motion: a short crossfade only. */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-group(tabbar), ::view-transition-group(toaster) { animation: none; }
+html[data-nav='push']::view-transition-new(root) { animation: vt-in-right 340ms var(--ease-drawer) both; }
+html[data-nav='push']::view-transition-old(root) { animation: vt-out-left 340ms var(--ease-drawer) both; }
+html[data-nav='back']::view-transition-new(root) { animation: vt-in-left 280ms var(--ease-drawer) both; }
+html[data-nav='back']::view-transition-old(root) { animation: vt-out-right 280ms var(--ease-drawer) both; z-index: 2; }
+html[data-nav='fade']::view-transition-new(root) { animation: vt-fade-in 160ms ease both; }
+html[data-nav='fade']::view-transition-old(root) { animation: vt-fade-out 160ms ease both; }
+@keyframes vt-in-right { from { transform: translateX(100%); } }
+@keyframes vt-out-left { to { transform: translateX(-24%); opacity: 0.7; } }
+@keyframes vt-in-left { from { transform: translateX(-24%); opacity: 0.7; } }
+@keyframes vt-out-right { to { transform: translateX(100%); } }
+@keyframes vt-fade-in { from { opacity: 0; } }
+@keyframes vt-fade-out { to { opacity: 0; } }
+
+/* Entrance used for rare, first time content (onboarding, recap). Short, non-uniform stagger. */
+.stagger { animation: rise 420ms var(--ease-out) both; animation-delay: calc(min(var(--i, 0), 6) * 45ms + var(--stagger-base, 0ms)); }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .stagger { animation: fade 200ms ease both; animation-delay: 0ms; }
+  @keyframes fade { from { opacity: 0; } }
+}
