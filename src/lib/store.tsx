@@ -1,6 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import demo from '../data/demo.json';
-import { TODAY, addDays } from './date';
+import { TODAY, addDays, daysBetween } from './date';
 
 export type Unit = 'kg' | 'lb';
 export type Pace = 'gentle' | 'steady' | 'faster';
@@ -132,17 +132,32 @@ export interface TrendPoint { date: string; kg?: number; trend: number }
 /** Sorted entries, oldest first. */
 export const sortEntries = (entries: Entry[]) => [...entries].sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0));
 
-/** Exponential moving average with alpha 0.15, one point per calendar day (missed days carry the trend). */
+/**
+ * Trend: exponential moving average, one point per calendar day.
+ * The first entries warm up (alpha 2/(n+1), down to 0.15 by the 12th entry) so a handful of
+ * weigh ins are not pinned to the very first one. Days between entries are interpolated, so the
+ * line slopes across a gap instead of sitting flat and then dropping; after the last entry it holds.
+ */
 export function trendSeries(entries: Entry[]): TrendPoint[] {
-  const sorted = sortEntries(entries);
+  const sorted = [...new Map(sortEntries(entries).map((e) => [e.date, e])).values()];
   if (!sorted.length) return [];
-  const byDate = new Map(sorted.map((e) => [e.date, e]));
-  const out: TrendPoint[] = [];
+  const marks: { date: string; kg: number; trend: number }[] = [];
   let t: number | undefined;
-  for (let d = sorted[0].date; d <= TODAY; d = addDays(d, 1)) {
-    const e = byDate.get(d);
-    if (e) t = t === undefined ? e.kg : t + ALPHA * (e.kg - t);
-    out.push({ date: d, kg: e?.kg, trend: t! });
+  sorted.forEach((e, i) => {
+    const a = Math.max(ALPHA, 2 / (i + 2));
+    t = t === undefined ? e.kg : t + a * (e.kg - t);
+    marks.push({ date: e.date, kg: e.kg, trend: t });
+  });
+  const out: TrendPoint[] = [];
+  let m = 0;
+  for (let d = marks[0].date; d <= TODAY; d = addDays(d, 1)) {
+    while (m + 1 < marks.length && marks[m + 1].date <= d) m++;
+    const cur = marks[m], next = marks[m + 1];
+    if (cur.date === d) out.push({ date: d, kg: cur.kg, trend: cur.trend });
+    else if (next) {
+      const f = daysBetween(cur.date, d) / daysBetween(cur.date, next.date);
+      out.push({ date: d, trend: cur.trend + (next.trend - cur.trend) * f });
+    } else out.push({ date: d, trend: cur.trend });
   }
   return out;
 }

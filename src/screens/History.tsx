@@ -178,8 +178,9 @@ function EntriesTab() {
 
 function MonthSheet({ open, onClose, value, onPick, state }: { open: boolean; onClose: () => void; value: string; onPick: (m: string) => void; state: State }) {
   const since = state.profile.since;
-  const years = [year(since)];
-  for (let y = year(since) + 1; y <= year(TODAY) + 1; y++) years.push(y);
+  // Only years you could have logged in: from your start year to this year, never the future.
+  const years: number[] = [];
+  for (let y = year(since); y <= year(TODAY); y++) years.push(y);
   const [yr, setYr] = useState(Number(value.slice(0, 4)));
   const [pick, setPick] = useState(value);
   const counts = useMemo(() => {
@@ -191,9 +192,11 @@ function MonthSheet({ open, onClose, value, onPick, state }: { open: boolean; on
     <Sheet open={open} onRequestClose={onClose} label="Choose month">
       <div className="sheet-body">
         <SheetHeader title="Choose month" subtitle={`You started on ${fmtShortYear(since)}`} onClose={onClose} />
-        <div className="chips" role="group" aria-label="Year">
-          {years.map((y) => <Chip key={y} selected={y === yr} disabled={y > year(TODAY)} onClick={() => setYr(y)}>{y}</Chip>)}
-        </div>
+        {years.length > 1 && (
+          <div className="chips" role="group" aria-label="Year">
+            {years.map((y) => <Chip key={y} selected={y === yr} onClick={() => setYr(y)}>{y}</Chip>)}
+          </div>
+        )}
         <div className="month-grid">
           {MONTH_NAMES.map((_, i) => {
             const key = `${yr}-${String(i + 1).padStart(2, '0')}`;

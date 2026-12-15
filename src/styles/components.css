@@ -250,6 +250,7 @@ textarea.note-input:focus { box-shadow: inset 0 0 0 1.5px var(--accent-default),
 .chart__goal { stroke: var(--text-primary); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .chart__axis { font-size: 12px; font-weight: 500; fill: var(--text-tertiary); font-family: inherit; }
 .chart__axis--ink { fill: var(--text-primary); font-size: 11px; }
+.chart__axis--halo { paint-order: stroke; stroke: var(--bg-default); stroke-width: 4px; stroke-linejoin: round; }
 .chart__scrub line { stroke: var(--text-primary); stroke-width: 1; stroke-dasharray: 2 3; }
 .chart__scrub circle { fill: #fff; stroke: var(--accent-default); stroke-width: 2.5; }
 .chart__bubble { position: absolute; top: -8px; transform: translate(-50%, -100%); padding: 6px 10px; border-radius: 12px; background: var(--bg-inverse); color: var(--text-inverse); white-space: nowrap; pointer-events: none; animation: fade-in 120ms ease; font-variant-numeric: tabular-nums; }

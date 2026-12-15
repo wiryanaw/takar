@@ -1,13 +1,13 @@
 import { useMemo, useState } from 'react';
 import { IconBulb, IconFileExport, IconShare } from '@tabler/icons-react';
-import { useStore, trendSeries, trendAt, bmi, type TrendPoint } from '../lib/store';
+import { useStore, trendSeries, trendAt, bmi, sortEntries, type TrendPoint } from '../lib/store';
 import { useRouter } from '../lib/router';
 import { TODAY, addDays, fmtShort, isoWeek } from '../lib/date';
 import { fmtW, toUnit } from '../lib/format';
 import { Button, Chip, IconButton, LargeTitleBar, SectionHeader, StickyTop, WeightValue } from '../components/ui';
 import { ChangeRow, RecapCard, TrendArrow } from '../components/cards';
 import { TrendChart } from '../components/charts';
-import { RANGES, chartXLabels, sliceRange, type Range } from './Today';
+import { RANGES, chartXLabels, sliceRange, totalChange, type Range } from './Today';
 import { shareOrCopy } from './Recap';
 import { ExportSheet } from './History';
 import { PageHeader } from '../components/desktop';
@@ -62,10 +62,13 @@ export function Trends() {
 
   const shown = metric === 'weight' ? sliceRange(series, range) : metricSeries;
   const isWeight = metric === 'weight';
-  const totalDelta = now - (start.kg ?? start.trend);
+  // Headline change is the real weight change (same as Today), not the smoothed one.
+  const real = totalChange(sortEntries(state.entries), state.goal?.type, unit);
+  const weekDelta = now - at(7);
+  const latestKg = sortEntries(state.entries).at(-1)!.kg;
 
   const heroValue = (() => {
-    if (isWeight) return { label: 'Trend weight', parts: [toUnit(now, unit).toFixed(1).split('.')[0], `.${toUnit(now, unit).toFixed(1).split('.')[1]} ${unit}`], sub: <><TrendArrow delta={totalDelta} />{fmtW(Math.abs(totalDelta), unit)} since {fmtShort(start.date)}<span className="c-secondary"> · {Math.abs(totalDelta) < 0.3 ? 'holding steady' : `going ${totalDelta < 0 ? 'down' : 'up'} steadily`}</span></> };
+    if (isWeight) return { label: 'Trend weight', parts: [toUnit(now, unit).toFixed(1).split('.')[0], `.${toUnit(now, unit).toFixed(1).split('.')[1]} ${unit}`], sub: <span className={`row gap-6${real.tone ? ` trend-pill--${real.tone}` : ''}`}><TrendArrow delta={real.total} />{real.text}</span>, note: `${Math.abs(weekDelta) < 0.05 ? 'Holding steady this week' : `${weekDelta < 0 ? 'Down' : 'Up'} ${fmtW(Math.abs(weekDelta), unit)} this week`} · latest ${fmtW(latestKg, unit)}` };
     const last = metricSeries.at(-1), first = metricSeries[0];
     if (!last) return { label: METRICS.find((m) => m.value === metric)!.label, parts: ['', 'No data yet'], sub: <span className="c-secondary">Add measurements from Today</span> };
     const suffix = metric === 'bodyFat' ? '%' : metric === 'waist' ? ' cm' : '';
@@ -129,6 +132,7 @@ export function Trends() {
                   <p className="t-label c-secondary">{heroValue.label}</p>
                   <WeightValue whole={heroValue.parts[0]} rest={heroValue.parts[1]} />
                   <p className="trend-pill t-label">{heroValue.sub}</p>
+                  {'note' in heroValue && <p className="t-label c-secondary hero-trend">{heroValue.note}</p>}
                 </div>
                 {rangeChips}
               </div>
@@ -157,7 +161,7 @@ export function Trends() {
       <StickyTop className="sticky-top--chips">
       <LargeTitleBar
         title="Trends"
-        action={<IconButton label="Share" onClick={() => shareOrCopy(`My Takar trend is ${fmtW(now, unit)}, ${fmtW(Math.abs(totalDelta), unit)} ${totalDelta < 0 ? 'down' : 'up'} since ${fmtShort(start.date)}.`)}><IconShare size={20} stroke={1.75} /></IconButton>}
+        action={<IconButton label="Share" onClick={() => shareOrCopy(`${real.text} with Takar. My trend is ${fmtW(now, unit)}.`)}><IconShare size={20} stroke={1.75} /></IconButton>}
       />
       <div className="pad">
         <div className="chips chips--scroll" role="group" aria-label="Metric">
@@ -169,15 +173,14 @@ export function Trends() {
         <p className="t-label c-secondary">{heroValue.label}</p>
         <WeightValue whole={heroValue.parts[0]} rest={heroValue.parts[1]} />
         <p className="t-body-strong row gap-6 trends-hero__sub">{heroValue.sub}</p>
+        {'note' in heroValue && <p className="t-label c-secondary">{heroValue.note}</p>}
       </section>
       {shown.length > 1 && (
-        <div className="pad">
-          <TrendChart
-            points={shown} unit={isWeight ? unit : 'kg'} height={190} axis
-            goalKg={isWeight && state.goal && state.goal.type !== 'track' ? state.goal.targetKg : undefined}
-            xLabels={xLabels} label={`${heroValue.label} chart`}
-          />
-        </div>
+        <TrendChart
+          points={shown} unit={isWeight ? unit : 'kg'} height={190} axis="inline"
+          goalKg={isWeight && state.goal && state.goal.type !== 'track' ? state.goal.targetKg : undefined}
+          xLabels={xLabels} label={`${heroValue.label} chart`}
+        />
       )}
       {isWeight && (
         <div className="chips range-chips" role="group" aria-label="Range">

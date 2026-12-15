@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { IconSearch } from '@tabler/icons-react';
-import { useStore, sortEntries, trendSeries, trendAt, goalEta, PACE_KG, type Entry, type State } from '../lib/store';
+import { useStore, sortEntries, trendSeries, trendAt, goalEta, PACE_KG, type Entry, type State, type Unit } from '../lib/store';
 import { useRouter } from '../lib/router';
 import { useActions } from '../lib/actions';
 import { TODAY, addDays, dayNum, daysBetween, fmtDayRow, fmtFull, fmtLong, fmtRange, fmtRelativeDay, isoWeek, weekdayShort, fmtShort, fmtShortYear } from '../lib/date';
@@ -30,6 +30,18 @@ export function chartXLabels(pts: { date: string }[]) {
     const p = pts[Math.round((i / (n - 1)) * (pts.length - 1))];
     return { date: p.date, label: p.date === TODAY ? 'Today' : fmtShort(p.date) };
   });
+}
+
+/** Real weight change from the first entry to the latest, worded and toned by goal (green towards it, red away; maintain stays neutral). */
+export function totalChange(sorted: Entry[], goalType: string | undefined, unit: Unit) {
+  const first = sorted[0], latest = sorted.at(-1)!;
+  const total = latest.kg - first.kg;
+  const abs = Math.abs(toUnit(total, unit));
+  const since = first.date.slice(0, 4) === TODAY.slice(0, 4) ? fmtShort(first.date) : fmtShortYear(first.date);
+  const text = abs < 0.05 ? `No change since ${since}` : `${abs.toFixed(1)} ${unit} ${total < 0 ? 'lost' : 'gained'} since ${since}`;
+  const towards = goalType === 'gain' ? 1 : goalType === 'maintain' ? 0 : -1;
+  const tone: 'good' | 'bad' | undefined = abs < 0.05 || !towards ? undefined : Math.sign(total) === towards ? 'good' : 'bad';
+  return { total, text, tone };
 }
 
 export function entrySubtitle(e: Entry) {
@@ -208,13 +220,7 @@ export function Today() {
   const enough = sorted.length >= 3;
   // Total change since the first weigh in, from real weigh ins (Option A): the number people check first.
   const first = sorted[0];
-  const total = latest.kg - first.kg;
-  const totalAbs = Math.abs(toUnit(total, unit));
-  const since = first.date.slice(0, 4) === TODAY.slice(0, 4) ? fmtShort(first.date) : fmtShortYear(first.date);
-  const totalText = totalAbs < 0.05 ? `No change since ${since}` : `${totalAbs.toFixed(1)} ${unit} ${total < 0 ? 'lost' : 'gained'} since ${since}`;
-  // Green when the change heads towards the goal (down unless gaining), red when away; maintain stays neutral.
-  const towards = state.goal?.type === 'gain' ? 1 : state.goal?.type === 'maintain' ? 0 : -1;
-  const tone = totalAbs < 0.05 || !towards ? undefined : Math.sign(total) === towards ? 'good' : 'bad';
+  const { total, text: totalText, tone } = totalChange(sorted, state.goal?.type, unit);
   const heroTrend = enough ? (
     <>
       <TrendPill delta={total} tone={tone}>{totalText}</TrendPill>

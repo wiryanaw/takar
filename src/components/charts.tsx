@@ -53,7 +53,8 @@ interface TrendChartProps {
   unit: Unit;
   height?: number;
   goalKg?: number;
-  axis?: boolean;
+  /** true: labels in a right gutter (desktop cards). inline: full bleed, labels sit inside the plot at the right edge. */
+  axis?: boolean | 'inline';
   xLabels?: { date: string; label: string }[];
   drawIn?: boolean;
   label: string;
@@ -61,8 +62,9 @@ interface TrendChartProps {
 
 export function TrendChart({ points, unit, height = 150, goalKg, axis = false, xLabels, drawIn, label }: TrendChartProps) {
   const [wrap, width] = useWidth<HTMLDivElement>();
-  const gutter = axis ? 34 : 0;
-  const padTop = axis ? 10 : 14, padBottom = axis ? 6 : 10;
+  const inline = axis === 'inline';
+  const gutter = axis && !inline ? 34 : 0;
+  const padTop = axis && !inline ? 10 : 14, padBottom = axis && !inline ? 6 : 10;
   const plotW = Math.max(1, width - gutter);
 
   const { lo, hi } = useMemo(() => {
@@ -75,7 +77,7 @@ export function TrendChart({ points, unit, height = 150, goalKg, axis = false, x
   }, [points, unit, goalKg]);
 
   const y = (v: number) => padTop + (1 - (toUnit(v, unit) - lo) / (hi - lo)) * (height - padTop - padBottom);
-  const x = (i: number) => (points.length <= 1 ? plotW / 2 : (i / (points.length - 1)) * (plotW - (axis ? 6 : 8)) + (axis ? 0 : 0));
+  const x = (i: number) => (points.length <= 1 ? plotW / 2 : (i / (points.length - 1)) * (plotW - (axis && !inline ? 6 : 8)));
 
   // Line morphs between ranges: tween resampled y values (in pixels).
   const targetYs = useMemo(() => resample(points.map((p) => y(p.trend))), [points, lo, hi, height, unit]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -115,9 +117,16 @@ export function TrendChart({ points, unit, height = 150, goalKg, axis = false, x
     return out;
   }, [axis, lo, hi]);
   const yU = (vu: number) => padTop + (1 - (vu - lo) / (hi - lo)) * (height - padTop - padBottom);
+  // Inline labels go on whichever edge keeps them clear of the line and dots.
+  const labelLeft = useMemo(() => {
+    if (!inline || points.length < 2) return false;
+    const n = Math.max(1, Math.ceil(points.length * 0.2));
+    const clearance = (pts: TrendPoint[]) => Math.min(...ticks.map((v) => Math.min(...pts.flatMap((p) => [p.trend, ...(p.kg != null ? [p.kg] : [])]).map((k) => Math.abs(yU(v) - 6 - y(k))))));
+    return clearance(points.slice(0, n)) > clearance(points.slice(-n));
+  }, [inline, points, ticks, lo, hi, height]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className={`chart ${axis ? 'chart--axis' : ''}`} ref={wrap}>
+    <div className={`chart ${axis && !inline ? 'chart--axis' : ''}`} ref={wrap}>
       {width > 0 && points.length > 0 && (
         <svg
           width={width} height={height} role="img" aria-label={label} className="chart__svg"
@@ -132,13 +141,17 @@ export function TrendChart({ points, unit, height = 150, goalKg, axis = false, x
           {ticks.map((v) => (
             <g key={v}>
               <line x1={0} x2={plotW} y1={yU(v)} y2={yU(v)} className="chart__grid" />
-              <text x={plotW + 6} y={yU(v) + 4} className="chart__axis">{Math.round(v)}</text>
+              {inline
+                ? <text x={labelLeft ? 16 : plotW - 16} y={yU(v) - 6} textAnchor={labelLeft ? 'start' : 'end'} className="chart__axis chart__axis--halo">{Math.round(v)}</text>
+                : <text x={plotW + 6} y={yU(v) + 4} className="chart__axis">{Math.round(v)}</text>}
             </g>
           ))}
           {goalKg != null && axis && (
             <g>
               <line x1={0} x2={plotW} y1={y(goalKg)} y2={y(goalKg)} className="chart__goal" />
-              <text x={plotW + 4} y={y(goalKg) + 4} className="chart__axis chart__axis--ink">Goal {Math.round(toUnit(goalKg, unit))}</text>
+              {inline
+                ? <text x={labelLeft ? plotW - 16 : 16} y={y(goalKg) - 6} textAnchor={labelLeft ? 'end' : 'start'} className="chart__axis chart__axis--ink chart__axis--halo">Goal {Math.round(toUnit(goalKg, unit))}</text>
+                : <text x={plotW + 4} y={y(goalKg) + 4} className="chart__axis chart__axis--ink">Goal {Math.round(toUnit(goalKg, unit))}</text>}
             </g>
           )}
           <path d={area} fill="url(#area-fade)" />
@@ -167,7 +180,7 @@ export function TrendChart({ points, unit, height = 150, goalKg, axis = false, x
             // Edge labels hug the screen padding; middle labels centre on their point.
             const i = points.findIndex((p) => p.date === l.date);
             const raw = i < 0 ? 0 : x(i);
-            const edge = axis ? 0 : 16;
+            const edge = axis && !inline ? 0 : 16;
             const end = raw > plotW - 40, start = raw < 40;
             const left = end ? plotW - edge : start ? Math.max(raw, edge) : raw;
             return <span key={l.date} className="t-caption c-tertiary" style={{ left, transform: end ? 'translateX(-100%)' : start ? undefined : 'translateX(-50%)' }}>{l.label}</span>;
