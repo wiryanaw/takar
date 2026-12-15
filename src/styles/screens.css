@@ -27,6 +27,9 @@ label.icon-btn, label.chip { position: relative; cursor: pointer; }
 .hero { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px var(--pad) 8px; text-align: center; }
 .range-chips { justify-content: center; padding: 14px var(--pad) 0; }
 .today-content { padding-top: 28px; }
+/* Before the trend (Figma 01f, 01g): 16 from quick actions to setup, 24 to Last 7 days */
+.today-content--setup { padding-top: 8px; }
+.today-content--early { padding-top: 16px; }
 .today-empty { padding-top: 16px; }
 
 /* Log weight sheet */

@@ -319,7 +319,7 @@ export function Today() {
           </div>
         </>
       ) : (
-        <div className="pad" style={{ paddingTop: 20 }}>
+        <div className="pad" style={{ paddingTop: 20, paddingBottom: 8 }}>
           <div className="dashed-card">
             <div className="dots3" aria-hidden>{[0, 1, 2].map((i) => <span key={i} className={i < sorted.length ? 'is-on' : ''} />)}</div>
             <p className="t-body-strong">{3 - sorted.length} more {3 - sorted.length === 1 ? 'entry' : 'entries'} to see your trend</p>
@@ -328,11 +328,11 @@ export function Today() {
         </div>
       )}
 
-      {enough && quickActions}
+      {quickActions}
 
       {recapCard && <div className="pad" style={{ paddingTop: 20 }}>{recapCard}</div>}
 
-      <div className="pad stack gap-28 today-content">
+      <div className={`pad stack gap-28 today-content${enough ? '' : setupOpen ? ' today-content--setup' : ' today-content--early'}`}>
         {goalCard}
         {setupOpen && <SetupCard steps={steps} subtitle={setupSubtitle} />}
         <Last7 state={state} />
