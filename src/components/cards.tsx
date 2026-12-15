@@ -8,9 +8,10 @@ export function TrendArrow({ delta, size = 16 }: { delta: number; size?: number 
   return delta < 0 ? <IconArrowDownRight size={size} stroke={2} aria-hidden /> : <IconArrowUpRight size={size} stroke={2} aria-hidden />;
 }
 
-export function TrendPill({ children, delta }: { children: ReactNode; delta?: number }) {
+/** tone: good (green) is towards your goal, bad (red) is away from it; none stays neutral. */
+export function TrendPill({ children, delta, tone }: { children: ReactNode; delta?: number; tone?: 'good' | 'bad' }) {
   return (
-    <span className="trend-pill t-label">
+    <span className={`trend-pill t-label${tone ? ` trend-pill--${tone}` : ''}`}>
       {delta != null && <TrendArrow delta={delta} />}
       {children}
     </span>

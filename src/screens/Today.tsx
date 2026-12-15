@@ -3,7 +3,7 @@ import { IconSearch } from '@tabler/icons-react';
 import { useStore, sortEntries, trendSeries, trendAt, goalEta, PACE_KG, type Entry, type State } from '../lib/store';
 import { useRouter } from '../lib/router';
 import { useActions } from '../lib/actions';
-import { TODAY, addDays, dayNum, daysBetween, fmtDayRow, fmtFull, fmtLong, fmtRange, fmtRelativeDay, isoWeek, weekdayShort, fmtShort } from '../lib/date';
+import { TODAY, addDays, dayNum, daysBetween, fmtDayRow, fmtFull, fmtLong, fmtRange, fmtRelativeDay, isoWeek, weekdayShort, fmtShort, fmtShortYear } from '../lib/date';
 import { fmtChange, fmtW, splitW, toUnit } from '../lib/format';
 import { Avatar, Chip, Icon3D, ListRow, SectionHeader, StickyTop, WeightValue } from '../components/ui';
 import { GoalCard, QuickAction, RecapCard, SetupCard, TrendPill, WeekDay, type DayState, type SetupStep } from '../components/cards';
@@ -206,6 +206,21 @@ export function Today() {
   const trendWeekAgo = trendAt(series, addDays(TODAY, -7)) ?? series[0].trend;
   const delta = trendNow - trendWeekAgo;
   const enough = sorted.length >= 3;
+  // Total change since the first weigh in, from real weigh ins (Option A): the number people check first.
+  const first = sorted[0];
+  const total = latest.kg - first.kg;
+  const totalAbs = Math.abs(toUnit(total, unit));
+  const since = first.date.slice(0, 4) === TODAY.slice(0, 4) ? fmtShort(first.date) : fmtShortYear(first.date);
+  const totalText = totalAbs < 0.05 ? `No change since ${since}` : `${totalAbs.toFixed(1)} ${unit} ${total < 0 ? 'lost' : 'gained'} since ${since}`;
+  // Green when the change heads towards the goal (down unless gaining), red when away; maintain stays neutral.
+  const towards = state.goal?.type === 'gain' ? 1 : state.goal?.type === 'maintain' ? 0 : -1;
+  const tone = totalAbs < 0.05 || !towards ? undefined : Math.sign(total) === towards ? 'good' : 'bad';
+  const heroTrend = enough ? (
+    <>
+      <TrendPill delta={total} tone={tone}>{totalText}</TrendPill>
+      <p className="t-label c-secondary hero-trend">Trend {fmtW(trendNow, unit)} · {fmtChange(delta, unit)} this week</p>
+    </>
+  ) : <TrendPill>Your trend starts after 3 entries</TrendPill>;
   const heroLabel = latest.date === TODAY
     ? `Today, ${latest.time} · ${sorted.length === 1 ? 'First entry' : latest.tag ?? 'Morning'}`
     : `Last weigh in · ${fmtRelativeDay(latest.date)}, ${latest.time}`;
@@ -213,10 +228,13 @@ export function Today() {
   const goal = state.goal && state.goal.type !== 'track' ? state.goal : null;
   const weekStart = addDays(TODAY, -6);
   const goalCard = goal && enough ? (() => {
-          const remaining = Math.abs(trendNow - goal.targetKg);
-          const span = Math.abs(state.profile.startKg - goal.targetKg) || 1;
+          // Progress from real weigh ins, first to latest, so it agrees with the total in the hero.
+          const remaining = goal.type === 'lose' ? Math.max(0, latest.kg - goal.targetKg)
+            : goal.type === 'gain' ? Math.max(0, goal.targetKg - latest.kg) : Math.abs(latest.kg - goal.targetKg);
+          const span = Math.abs(first.kg - goal.targetKg) || 1;
           const progress = Math.max(0, Math.min(1, 1 - remaining / span));
-          const reached = goal.type === 'lose' ? trendNow <= goal.targetKg : goal.type === 'gain' ? trendNow >= goal.targetKg : remaining < 0.5;
+          const reached = goal.type === 'lose' ? trendNow <= goal.targetKg || remaining < 0.05
+            : goal.type === 'gain' ? trendNow >= goal.targetKg || remaining < 0.05 : remaining < 0.5;
           return (
             <GoalCard
               goal={`Your goal · ${fmtW(goal.targetKg, unit)}`}
@@ -250,9 +268,7 @@ export function Today() {
                 <div className="dk-summary">
                   <p className="t-label c-secondary">{heroLabel}</p>
                   <WeightValue key={morphKey} whole={whole} rest={rest} className={morphKey ? 'wv-morph' : ''} />
-                  {enough
-                    ? <TrendPill delta={delta}>Trend {fmtW(trendNow, unit)} · {fmtChange(delta, unit)} this week</TrendPill>
-                    : <TrendPill>Your trend starts after 3 entries</TrendPill>}
+                  {heroTrend}
                 </div>
                 {enough && (
                   <div className="chips range-chips" role="group" aria-label="Range">
@@ -303,9 +319,7 @@ export function Today() {
       <section className="hero" aria-label="Latest weight">
         <p className="t-label c-secondary">{heroLabel}</p>
         <WeightValue key={morphKey} whole={whole} rest={rest} className={morphKey ? 'wv-morph' : ''} />
-        {enough
-          ? <TrendPill delta={delta}>Trend {fmtW(trendNow, unit)} · {fmtChange(delta, unit)} this week</TrendPill>
-          : <TrendPill>Your trend starts after 3 entries</TrendPill>}
+        {heroTrend}
       </section>
 
       {enough ? (
