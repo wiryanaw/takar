@@ -11,6 +11,8 @@ import { Toaster } from './components/overlays';
 import { LogWeightSheet, MeasurementsSheet } from './screens/sheets';
 import { TODAY } from './lib/date';
 import { Welcome } from './screens/Welcome';
+import { Landing } from './screens/Landing';
+
 import { Onboarding } from './screens/Onboarding';
 import { Today } from './screens/Today';
 import { Trends } from './screens/Trends';
@@ -22,6 +24,9 @@ import { Recap } from './screens/Recap';
 import { GoalSetup } from './screens/GoalSetup';
 import { Profile, EditProfile, SmartScale } from './screens/Profile';
 import { PrivacyPolicy, HelpFAQ } from './screens/Docs';
+
+/** Installed to the home screen: skip the marketing page and go straight to sign in. */
+const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
 
 
 function Shell() {
@@ -65,7 +70,9 @@ function Shell() {
   let tabs = false;
   let modal: ReactNode = null;
   let page = path;
-  if (state.session === 'signedOut') screen = <Welcome />;
+  const landing = state.session === 'signedOut' && !standalone;
+  if (landing) screen = <Landing />;
+  else if (state.session === 'signedOut') screen = <Welcome />;
   else if (state.session === 'onboarding' || !state.onboarded) screen = <Onboarding />;
   else if (desktop && isOverlayRoute(path)) {
     page = lastPage.current;
@@ -80,7 +87,7 @@ function Shell() {
 
   return (
     <ActionsCtx.Provider value={actions}>
-      <div className={`app ${desktop && signedIn ? 'app--desktop' : ''} ${desktop && state.session === 'signedOut' ? 'app--wide' : ''} ${desktop && !signedIn && state.session !== 'signedOut' ? 'app--onboard' : ''}`}>
+      <div className={`app ${landing ? 'app--landing' : ''} ${desktop && signedIn ? 'app--desktop' : ''} ${desktop && state.session === 'signedOut' ? 'app--wide' : ''} ${desktop && !signedIn && state.session !== 'signedOut' ? 'app--onboard' : ''}`}>
         {desktop && signedIn && <DesktopBrand />}
         {desktop && !signedIn && state.session !== 'signedOut' && <header className="dk-onboard-logo"><Logo height={36} /></header>}
         {screen}

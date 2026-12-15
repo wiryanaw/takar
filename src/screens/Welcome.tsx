@@ -43,7 +43,8 @@ function HeroStack() {
   );
 }
 
-export function Welcome() {
+/** Google sign in, shared by Welcome and the landing page. */
+export function useGoogleSignIn() {
   const { state, set } = useStore();
   const { go } = useRouter();
   const [connecting, setConnecting] = useState(false);
@@ -77,6 +78,11 @@ export function Welcome() {
       }
     }, 1400);
   };
+  return { signIn, connecting };
+}
+
+export function Welcome() {
+  const { signIn, connecting } = useGoogleSignIn();
 
   return (
     <main className="screen welcome">
