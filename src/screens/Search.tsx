@@ -1,10 +1,12 @@
-import { useMemo, useState } from 'react';
-import { IconClock, IconSearch, IconX } from '@tabler/icons-react';
+import { useMemo, useRef, useState } from 'react';
+import { IconBell, IconChartBar, IconClock, IconSearch, IconTargetArrow, IconX } from '@tabler/icons-react';
 import { useStore, sortEntries, type Entry } from '../lib/store';
 import { useRouter } from '../lib/router';
 import { TODAY, fmtDayRow, fmtFull, monthKey, monthName } from '../lib/date';
 import { fmtW, toUnit } from '../lib/format';
-import { Chip, Icon3D, ListRow, SearchField, type Icon3DName } from '../components/ui';
+import { Button, Chip, Icon3D, ListRow, SearchField, SectionLabel, SettingsRow, type Icon3DName } from '../components/ui';
+import { useDesktop } from '../lib/desktop';
+import { useActions } from '../lib/actions';
 
 type Filter = 'all' | 'entries' | 'notes' | 'settings';
 interface SettingHit { title: string; subtitle: string; icon: Icon3DName; value?: string; to: string; keywords: string }
@@ -63,6 +65,112 @@ export function Search() {
   const entryList = filter === 'notes' ? results.entries.filter((e) => results.notes.has(e.id) || e.note) : results.entries;
   const showSettings = filter === 'all' || filter === 'settings';
   const count = (showEntries ? entryList.length : 0) + (showSettings ? results.settings.length : 0);
+
+  const desktop = useDesktop();
+  const { logWeight } = useActions();
+  const palette = useRef<HTMLDivElement>(null);
+
+  // Desktop: a command palette over the page (Figma D01c, D01d). The scrim and Esc close it, so no Cancel.
+  if (desktop) {
+    const items = () => Array.from(palette.current?.querySelectorAll<HTMLElement>('input, [data-nav], [data-row] > button, .search-pal__jump > button') ?? []);
+    const onKeyDown = (e: React.KeyboardEvent) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+      const list = items();
+      if (list.length < 2) return;
+      e.preventDefault();
+      const i = list.indexOf(document.activeElement as HTMLElement);
+      const next = e.key === 'ArrowDown' ? Math.min(list.length - 1, i + 1) : Math.max(0, i - 1);
+      list[next].focus();
+      list[next].scrollIntoView({ block: 'nearest' });
+    };
+    const openFirst = () => {
+      remember(q);
+      const first = palette.current?.querySelector<HTMLElement>('[data-row] > button');
+      if (query && first) first.click();
+    };
+
+    return (
+      <div ref={palette} className="search-pal" onKeyDown={onKeyDown}>
+        <SearchField value={q} onChange={setQ} placeholder="Search entries" autoFocus onSubmit={openFirst} />
+
+        {!query ? (
+          <div className="search-pal__body">
+            {state.recentSearches.length > 0 && (
+              <>
+                <SectionLabel>Recent searches</SectionLabel>
+                <div className="list">
+                  {state.recentSearches.map((r) => (
+                    <div key={r} className="recent-row">
+                      <button type="button" data-nav className="recent-row__main" onClick={() => run(r)}>
+                        <IconClock size={20} stroke={1.75} className="c-secondary" aria-hidden />
+                        <span className="t-body">{r}</span>
+                      </button>
+                      <button type="button" className="recent-row__x" aria-label={`Remove ${r}`} onClick={() => set((s) => ({ ...s, recentSearches: s.recentSearches.filter((x) => x !== r) }))}>
+                        <IconX size={16} stroke={2} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+            <SectionLabel>Jump to</SectionLabel>
+            <div className="search-pal__jump">
+              <SettingsRow icon={<IconChartBar size={20} stroke={1.75} />} title="Weekly recap" onClick={() => go('/recap')} />
+              <SettingsRow icon={<IconTargetArrow size={20} stroke={1.75} />} title="Goal" onClick={() => go('/goal')} />
+              <SettingsRow icon={<IconBell size={20} stroke={1.75} />} title="Reminder settings" onClick={() => go('/profile')} />
+            </div>
+            <p className="t-caption c-tertiary search-pal__hint">Try a date, a weight or a word from a note</p>
+          </div>
+        ) : count === 0 && filter === 'all' ? (
+          <div className="search-pal__empty">
+            <Icon3D name="scale" size="xl" />
+            <p className="t-heading">No matches for “{q.trim()}”</p>
+            <p className="t-body c-secondary">Try a date like 12 Dec, a weight, or a word from a note.</p>
+            <Button size="small" onClick={() => logWeight()}>Log weight</Button>
+          </div>
+        ) : (
+          <>
+            <div className="chips search-pal__filters" role="group" aria-label="Filter results">
+              {(['all', 'entries', 'notes', 'settings'] as Filter[]).map((f) => (
+                <Chip key={f} selected={filter === f} onClick={() => setFilter(f)}>{f[0].toUpperCase() + f.slice(1)}</Chip>
+              ))}
+            </div>
+            <div className="search-pal__body search-pal__results">
+              {count === 0 && <p className="t-body c-secondary search-pal__none">Nothing in {filter} for “{q.trim()}”.</p>}
+              {showEntries && entryList.length > 0 && (
+                <>
+                  <SectionLabel>{filter === 'notes' ? 'Notes' : 'Entries'} · {entryList.length}</SectionLabel>
+                  <div className="list">
+                    {entryList.slice(0, 30).map((e) => (
+                      <div key={e.id} data-row>
+                        <ListRow
+                          onClick={() => open(`/entry/${e.id}`)} leading={<Icon3D name={e.note ? 'note' : 'scale'} size="l" />}
+                          title={fmtDayRow(e.date)} subtitle={e.note ? `“${e.note}”` : `${e.time} · ${e.tag ?? 'Morning'}`} value={fmtW(e.kg, unit)}
+                        />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+              {showSettings && results.settings.length > 0 && (
+                <>
+                  <SectionLabel>Settings · {results.settings.length}</SectionLabel>
+                  <div className="list">
+                    {results.settings.map((s) => (
+                      <div key={s.title} data-row>
+                        <ListRow onClick={() => open(s.to)} leading={<Icon3D name={s.icon} size="l" />} title={s.title} subtitle={s.subtitle} value={s.value} />
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+            <p className="t-caption c-tertiary search-pal__hint search-pal__hint--keys">Enter to open · Arrow keys to move · Esc to close</p>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <main className="screen search-screen">

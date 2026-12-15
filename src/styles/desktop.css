@@ -100,6 +100,33 @@
   .sheet--panel.route-modal { display: flex; flex-direction: column; }
   .sheet--panel.route-modal .screen { flex: 1; }
   .sheet--panel.route-modal .navbar { border-bottom: 1px solid var(--border-default); }
+
+  /* Search palette (Figma D01c, D01d): 640 wide, 150 from the top, closes with the scrim or Esc */
+  .overlay--dialog:has(.search-modal) { align-items: flex-start; padding-top: clamp(24px, 15.6vh, 150px); }
+  .route-modal.search-modal {
+    max-width: 640px; max-height: calc(100dvh - clamp(24px, 15.6vh, 150px) - 32px); border-radius: 24px;
+    border: 1px solid var(--border-default); box-shadow: 0 6px 20px rgb(10 13 26 / 0.06); --pad: 16px;
+    display: flex; flex-direction: column;
+  }
+  .search-pal { display: flex; flex-direction: column; gap: 4px; padding: 16px 16px 12px; min-height: 0; }
+  .search-pal > .search { flex: none; }
+  .search-pal__body { display: flex; flex-direction: column; gap: 4px; min-height: 0; }
+  .search-pal__results { overflow-y: auto; margin-inline: -16px; padding-inline: 16px; }
+  .search-pal .recent-row__main { gap: 12px; padding: 12px 0; }
+  .search-pal .recent-row__x { margin-right: -14px; }
+  .search-pal .list, .search-pal__jump { display: flex; flex-direction: column; gap: 4px; }
+  .search-pal .recent-row:last-child { border-bottom: 1px solid var(--border-default); }
+  .search-pal__jump > .settings-row:last-child { border-bottom: 0; }
+  .search-pal__filters { padding: 8px 0; }
+  .search-pal__hint--keys { padding-top: 12px; }
+  .search-pal__none { padding: 8px 0 16px; }
+  .search-pal__empty { display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 96px 40px 40px; text-align: center; }
+  .search-pal :is(.list-row, .settings-row, .recent-row__main).is-pressable:focus-visible { outline: none; }
+  .search-pal :is(.list-row, .settings-row).is-pressable:focus-visible::before { opacity: 1; }
+  .search-pal .recent-row__main:focus-visible { outline: none; background: var(--bg-selected); box-shadow: 0 0 0 4px var(--bg-selected); }
+  @media (hover: hover) and (pointer: fine) {
+    .search-pal :is(.list-row, .settings-row).is-pressable:hover::before { opacity: 0.6; }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

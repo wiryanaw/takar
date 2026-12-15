@@ -99,9 +99,9 @@ export function Dock({ path }: { path: string }) {
 }
 
 /** Hosts a phone route (search, goal setup, entry, edit profile) over the desktop page. */
-export function RouteModal({ panel = false, label, onClose, children }: { panel?: boolean; label: string; onClose: () => void; children: ReactNode }) {
+export function RouteModal({ panel = false, label, onClose, className = '', children }: { panel?: boolean; label: string; onClose: () => void; className?: string; children: ReactNode }) {
   return (
-    <Sheet open onRequestClose={onClose} label={label} variant={panel ? 'panel' : 'dialog'} className="route-modal">
+    <Sheet open onRequestClose={onClose} label={label} variant={panel ? 'panel' : 'dialog'} className={`route-modal ${className}`}>
       <InModalCtx.Provider value>{children}</InModalCtx.Provider>
     </Sheet>
   );

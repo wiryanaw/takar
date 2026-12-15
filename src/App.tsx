@@ -84,7 +84,7 @@ function Shell() {
       </div>
       {desktop ? signedIn && <Dock path={page} /> : tabs && <TabBar />}
       {modal && (
-        <RouteModal key={path} panel={path.startsWith('/entry/')} label={modalLabel} onClose={() => back(lastPage.current)}>{modal}</RouteModal>
+        <RouteModal key={path} panel={path.startsWith('/entry/')} className={path === '/search' ? 'search-modal' : ''} label={modalLabel} onClose={() => back(lastPage.current)}>{modal}</RouteModal>
       )}
       <Toaster hasNav={desktop ? !!signedIn : tabs} />
       <LogWeightSheet open={log.open} date={log.date} onClose={() => setLog((l) => ({ ...l, open: false }))} />

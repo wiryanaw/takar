@@ -155,7 +155,7 @@ export function SearchField({ value, onChange, placeholder, autoFocus, onSubmit,
     <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); onSubmit?.(); }}>
       <IconSearch size={18} stroke={2} className="search__icon" aria-hidden />
       <input
-        ref={inputRef} className="search__input" type="search" value={value} placeholder={placeholder} autoFocus={autoFocus}
+        ref={inputRef} className="search__input" type="search" value={value} placeholder={placeholder} autoFocus={autoFocus} data-autofocus={autoFocus || undefined}
         onChange={(e) => onChange(e.target.value)} enterKeyHint="search" aria-label={placeholder}
       />
       {value && (

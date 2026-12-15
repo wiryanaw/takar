@@ -61,7 +61,8 @@ export function Sheet({ open, onRequestClose, label, children, variant = 'sheet'
   }, [mounted]);
 
   useEffect(() => {
-    if (shown) panel.current?.focus({ preventScroll: true });
+    // Focus the field marked data-autofocus (search), else the dialog itself.
+    if (shown) (panel.current?.querySelector<HTMLElement>('[data-autofocus]') ?? panel.current)?.focus({ preventScroll: true });
   }, [shown]);
 
   const close = useCallback(() => requestClose.current() !== false, []);
