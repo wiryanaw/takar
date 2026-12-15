@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { signOutCloud } from '../lib/cloud';
 import {
-  IconArrowDownRight, IconBell, IconCalendar, IconClock, IconDeviceDesktopAnalytics, IconFileExport, IconFlag,
+  IconArrowDownRight, IconBell, IconBodyScan, IconCalendar, IconClock, IconDeviceDesktopAnalytics, IconFileExport, IconFlag,
   IconHelpCircle, IconRuler2, IconSettings, IconShieldCheck, IconTarget, IconTrash, IconUser, IconWeight,
 } from '@tabler/icons-react';
 import { useStore, sortEntries, round1, PACE_LABEL, type Unit } from '../lib/store';
@@ -14,6 +14,7 @@ import { Dialog, Sheet, SheetHeader, toast } from '../components/overlays';
 import { ExportSheet } from './History';
 import { PageHeader, SectionNav } from '../components/desktop';
 import { useDesktop } from '../lib/desktop';
+import { bmiInfo } from './Bmi';
 
 const TIMES = ['06:00', '06:30', '07:00', '07:30', '08:00', '08:30'];
 const DAY_LETTERS = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
@@ -71,6 +72,7 @@ export function Profile() {
   };
 
   const count = state.entries.length;
+  const bmi = bmiInfo(state);
   const desktop = useDesktop();
 
   return (
@@ -107,6 +109,7 @@ export function Profile() {
           <SettingsRow icon={<IconTarget size={20} stroke={1.75} />} title="Goal" value={goalValue} onClick={() => go('/goal')} />
           <SettingsRow icon={<IconWeight size={20} stroke={1.75} />} title="Weight unit" value={s.unit} onClick={() => setSheet('unit')} />
           <SettingsRow icon={<IconRuler2 size={20} stroke={1.75} />} title="Height" value={fmtHeight(state.profile.heightCm, s.heightUnit)} onClick={() => setSheet('height')} />
+          <SettingsRow icon={<IconBodyScan size={20} stroke={1.75} />} title="BMI & healthy weight" value={`${bmi.value.toFixed(1)} · ${bmi.level}`} onClick={() => go('/history/bmi')} />
         </SettingsCard>
 
         <SettingsCard id="sec-calm" label="Calm mode">

@@ -4,7 +4,7 @@ import { useRouter } from '../lib/router';
 import { useDesktop } from '../lib/desktop';
 import { TODAY } from '../lib/date';
 import { fmtHeight, toUnit } from '../lib/format';
-import { BackButton, Chip, NavBar } from '../components/ui';
+import { BackButton, Chip, NavBar, StickyTop } from '../components/ui';
 import { PageHeader } from '../components/desktop';
 
 /* =======================================================================
@@ -239,9 +239,11 @@ export function Bmi() {
   }
   return (
     <main className="screen bmi-screen">
-      <NavBar title="BMI & healthy weight" onBack={() => back('/history/body')} />
+      <StickyTop className="sticky-top--chips">
+        <NavBar title="BMI & healthy weight" onBack={() => back('/history/body')} />
+        <div className="pad bmi-chips">{chips}</div>
+      </StickyTop>
       <div className="pad stack gap-16 bmi-content">
-        {chips}
         {summary}
         {healthy}
         {levels}

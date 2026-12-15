@@ -101,7 +101,8 @@ label.icon-btn, label.chip { position: relative; cursor: pointer; }
 .bmi-level__swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; position: static; }
 .bmi-level__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .bmi-level__kg { text-align: right; white-space: nowrap; }
-.bmi-content { padding-top: 16px; padding-bottom: 28px; }
+.bmi-chips { padding-top: 16px; }
+.bmi-content { padding-top: 4px; padding-bottom: 28px; }
 .bmi-content .why, .bmi-col .why { padding: 16px 18px; gap: 12px; }
 .bmi-screen .why > svg { color: var(--text-primary); }
 .bmi-dk-head { gap: 16px; margin: -4px 0 24px; }
