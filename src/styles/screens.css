@@ -31,6 +31,33 @@ label.icon-btn, label.chip { position: relative; cursor: pointer; }
 
 /* Log weight sheet */
 .log-sheet { gap: 18px; }
+.log-sheet__body { display: flex; flex-direction: column; gap: 18px; }
+.log-sheet__footer { display: flex; gap: 12px; }
+
+/* Date picker (Figma 201:8907) */
+.date-picker { display: flex; flex-direction: column; gap: 12px; }
+.date-picker__month { display: flex; align-items: center; gap: 8px; }
+.date-picker__month .t-heading { flex: 1; min-width: 0; }
+.date-picker__month .icon-btn:disabled { color: var(--text-tertiary); cursor: default; }
+.date-picker__days { display: flex; flex-direction: column; gap: 6px; }
+.date-picker__row { display: flex; justify-content: space-between; }
+.date-picker__weekday { width: 40px; text-align: center; font-size: 12px; line-height: 16px; font-weight: 500; color: var(--text-tertiary); }
+.day-cell {
+  width: 40px; height: 40px; border-radius: 20px; display: grid; place-items: center;
+  font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: -0.003em; color: var(--text-primary);
+  position: relative; transition: background-color 150ms ease, color 150ms ease, transform 160ms var(--ease-out);
+}
+.day-cell::after { content: ''; position: absolute; inset: -2px; } /* 44px hit area */
+.day-cell:active:not(:disabled) { transform: scale(0.94); }
+.day-cell--logged { background: var(--accent-subtle); color: var(--accent-default); }
+.day-cell--today { box-shadow: inset 0 0 0 1.5px var(--text-primary); }
+.day-cell--selected { background: var(--bg-inverse); color: var(--text-inverse); }
+.day-cell--disabled { color: var(--text-tertiary); cursor: default; }
+.day-cell:focus-visible { outline: 2px solid var(--accent-default); outline-offset: 2px; }
+@media (hover: hover) and (pointer: fine) {
+  .day-cell--default:hover, .day-cell--today:hover { background: #f7f8fa; }
+  .day-cell--logged:hover { background: #dfe5ff; }
+}
 .log-sheet__hero { padding-top: 4px; }
 .log-sheet .seg { align-self: center; }
 .reveal { animation: swap-in 260ms var(--ease-out); }

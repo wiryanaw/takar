@@ -30,7 +30,6 @@
 .dk-cols { display: grid; grid-template-columns: minmax(0, 700fr) minmax(0, 380fr); gap: 32px; align-items: start; }
 .dk-col { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .dk-col--side { gap: 16px; }
-.dk-col--side > .section-header { margin-top: 8px; }
 
 /* Chart card: summary, range and wide chart */
 .chart-card { display: flex; flex-direction: column; gap: 24px; padding: 28px 28px 24px; border-radius: var(--r-card); box-shadow: inset 0 0 0 1px var(--border-default); }
@@ -72,6 +71,15 @@
   .overlay[data-state='open'] .sheet { transform: none; opacity: 1; transition-duration: 240ms; }
   .sheet__handle { display: none; }
   .sheet--dialog { max-width: 400px; padding: 28px 24px 24px; }
+
+  /* Log weight and Choose date (Figma 125:6059, 201:9025): 520 wide, ruled header, Cancel beside the action */
+  .sheet.log-dialog { max-width: 520px; padding: 0; }
+  .log-dialog .log-sheet { gap: 0; }
+  .log-dialog .sheet-header { padding: 16px 20px; border-bottom: 1px solid var(--border-default); }
+  .log-dialog .log-sheet__body { padding: 24px; gap: 20px; }
+  .log-dialog .log-sheet__hero { padding-top: 8px; }
+  .log-dialog .log-sheet__footer { padding: 0 24px 24px; }
+  .log-dialog .log-sheet__footer .btn { flex: 1; }
 
   /* Entry: side panel from the right edge */
   .overlay--panel { justify-content: flex-end; align-items: stretch; }
