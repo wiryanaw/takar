@@ -12,7 +12,18 @@ export type Direction = 'push' | 'back' | 'tab' | 'none';
 const TAB_ROOTS = ['/today', '/trends', '/history', '/profile'];
 const isTab = (p: string) => TAB_ROOTS.some((t) => p === t || (t === '/history' && p.startsWith('/history')));
 
-const readPath = () => location.hash.replace(/^#/, '') || '/';
+/* Today is home, so it lives at the bare address (takar.wiryanaw.com). Every other screen keeps its
+   #/path, which GitHub Pages can reload without a server rewrite. */
+const HOME = '/today';
+const readPath = () => {
+  const h = location.hash.replace(/^#/, '');
+  return !h || h === '/' ? HOME : h;
+};
+const urlFor = (to: string) => (to === HOME ? `${location.pathname}${location.search}` : `#${to}`);
+// Old links and bookmarks to #/today or #/ settle on the bare address.
+if (typeof window !== 'undefined' && (location.hash === `#${HOME}` || location.hash === '#/')) {
+  history.replaceState(null, '', urlFor(HOME));
+}
 
 interface RouterValue {
   path: string;
@@ -65,8 +76,8 @@ export function RouterProvider({ children }: { children: ReactNode }) {
     const dir: Direction = opts.dir ?? (isTab(to) && isTab(readPath()) ? 'tab' : 'push');
     if (dir === 'push' && !(isDesktop() && isOverlayRoute(to))) scrollMemory.delete(to);
     withTransition(dir, () => {
-      if (opts.replace) history.replaceState(null, '', `#${to}`);
-      else { history.pushState(null, '', `#${to}`); depth += 1; }
+      if (opts.replace) history.replaceState(null, '', urlFor(to));
+      else { history.pushState(null, '', urlFor(to)); depth += 1; }
       setPath(to);
     });
   }, []);
