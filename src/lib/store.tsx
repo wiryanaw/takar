@@ -18,6 +18,7 @@ export interface Settings {
   reminderDays: boolean[]; // Monday first
   hideDaily: boolean;
   milestones: boolean;
+  bmiScale?: 'who' | 'asia';
 }
 export type Session = 'signedOut' | 'onboarding' | 'signedIn';
 

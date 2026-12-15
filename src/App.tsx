@@ -15,6 +15,7 @@ import { Onboarding } from './screens/Onboarding';
 import { Today } from './screens/Today';
 import { Trends } from './screens/Trends';
 import { History } from './screens/History';
+import { Bmi } from './screens/Bmi';
 import { EntryDetail } from './screens/EntryDetail';
 import { Search } from './screens/Search';
 import { Recap } from './screens/Recap';
@@ -43,7 +44,9 @@ function Shell() {
     const [, a, b] = p.split('/');
     switch (a) {
       case 'trends': return { screen: <Trends />, tabs: true };
-      case 'history': return { screen: <History tab={b === 'body' ? 'body' : 'entries'} />, tabs: true };
+      case 'history':
+        if (b === 'bmi') return { screen: <Bmi />, tabs: false };
+        return { screen: <History tab={b === 'body' ? 'body' : 'entries'} />, tabs: true };
       case 'profile':
         if (b === 'edit') return { screen: <EditProfile />, tabs: false };
         if (b === 'scale') return { screen: <SmartScale />, tabs: false };

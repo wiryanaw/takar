@@ -377,14 +377,20 @@ textarea.note-input:focus { box-shadow: inset 0 0 0 1.5px var(--accent-default),
 .setup__row.is-done .t-body-strong { color: var(--text-secondary); }
 .setup__check { animation: pop-in 300ms var(--ease-out); }
 
-.bmi-bar { position: relative; display: grid; grid-template-columns: 2.6fr 2.1fr 2fr 2fr; gap: 4px; margin: 14px 0 6px; }
-.bmi-bar span { height: 6px; border-radius: 3px; background: var(--border-default); }
-.bmi-bar span.is-healthy { background: #b9c6ff; }
-.bmi-bar span.is-high { background: #c9ccd4; }
-.bmi-bar__marker { position: absolute; top: 50%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent-default); box-shadow: 0 0 0 3px #fff; transition: left 600ms var(--ease-out); }
-.bmi-labels { position: relative; height: 16px; }
-.bmi-labels span { position: absolute; transform: translateX(-50%); }
+/* BMI scale: BMI 15 to 35, four levels split by 3px gaps, ticks on the cutoffs */
+.bmi-scale { display: flex; flex-direction: column; gap: 6px; }
+.bmi-scale__track { position: relative; height: 18px; }
+.bmi-scale__seg { position: absolute; top: 5px; height: 8px; border-radius: 4px; transition: left 300ms var(--ease-out), right 300ms var(--ease-out); }
+.bmi-scale__seg--underweight { background: var(--bmi-under); }
+.bmi-scale__seg--healthy { background: var(--bmi-healthy); }
+.bmi-scale__seg--overweight { background: var(--bmi-over); }
+.bmi-scale__seg--obese { background: var(--bmi-obese); }
+.bmi-scale__marker { position: absolute; top: 0; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--text-primary); border: 3px solid var(--bg-default); box-sizing: border-box; transition: left 600ms var(--ease-out); }
+.bmi-scale__ticks { position: relative; height: 16px; }
+.bmi-scale__ticks span { position: absolute; top: 0; width: 40px; margin-left: -20px; text-align: center; transition: left 300ms var(--ease-out); }
 .pill-accent { padding: 3px 10px; border-radius: var(--r-pill); background: var(--accent-subtle); color: var(--accent-default); white-space: nowrap; }
+.pill-neutral { padding: 5px 10px; border-radius: var(--r-pill); background: var(--bg-surface); color: var(--text-primary); white-space: nowrap; }
+.pill-you { padding: 2px 8px; border-radius: var(--r-pill); background: var(--accent-subtle); color: var(--accent-default); }
 
 .dashed-card { border-radius: var(--r-card); border: 1.5px dashed var(--border-strong); padding: 24px 20px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .dots3 { display: flex; gap: 6px; margin-bottom: 6px; }

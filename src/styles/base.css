@@ -34,7 +34,7 @@ ul { margin: 0; padding: 0; list-style: none; }
 .stack { display: flex; flex-direction: column; }
 .row { display: flex; align-items: center; }
 .grow { flex: 1; }
-.gap-6 { gap: 6px; } .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-14 { gap: 14px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-28 { gap: 28px; }
+.gap-2 { gap: 2px; } .gap-4 { gap: 4px; } .gap-6 { gap: 6px; } .gap-8 { gap: 8px; } .gap-12 { gap: 12px; } .gap-14 { gap: 14px; } .gap-16 { gap: 16px; } .gap-24 { gap: 24px; } .gap-28 { gap: 28px; }
 .center { text-align: center; align-items: center; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chips--scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }

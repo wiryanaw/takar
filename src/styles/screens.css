@@ -82,11 +82,32 @@ label.icon-btn, label.chip { position: relative; cursor: pointer; }
 .day-group { padding-top: 22px; }
 .day-group > h2 { margin-bottom: 2px; }
 .body-tab { padding-top: 20px; }
-.bmi-card { padding: 20px 20px 18px; }
-.bmi-card__head { justify-content: space-between; gap: 12px; }
-.bmi-card .t-display-l { margin-top: 2px; }
-.bmi-bar span { display: block; }
-.bmi-bar__marker { display: block; }
+/* BMI card (Body stats) and BMI & healthy weight */
+.bmi-card { display: flex; flex-direction: column; gap: 14px; cursor: pointer; }
+.bmi-card__top { align-items: center; justify-content: space-between; gap: 12px; }
+.bmi-summary .bmi-card__top { align-items: flex-start; }
+.bmi-divider { border: 0; height: 1px; background: var(--border-default); margin: 0; }
+.bmi-card__link { display: flex; align-items: center; gap: 12px; text-align: left; width: 100%; color: var(--text-primary); }
+.bmi-card__link > .stack { flex: 1; min-width: 0; }
+.bmi-summary, .bmi-healthy { display: flex; flex-direction: column; gap: 16px; }
+.bmi-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bmi-goal { gap: 10px; }
+.bmi-goal > p { flex: 1; min-width: 0; }
+.bmi-goal > svg { flex: none; }
+.bmi-levels { display: flex; flex-direction: column; gap: 8px; }
+.bmi-levels__head { justify-content: space-between; }
+.bmi-level { display: flex; align-items: center; gap: 12px; height: 60px; }
+.bmi-level + .bmi-level { box-shadow: inset 0 1px 0 var(--border-default); }
+.bmi-level__swatch { flex: none; width: 10px; height: 10px; border-radius: 50%; position: static; }
+.bmi-level__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.bmi-level__kg { text-align: right; white-space: nowrap; }
+.bmi-content { padding-top: 16px; padding-bottom: 28px; }
+.bmi-content .why, .bmi-col .why { padding: 16px 18px; gap: 12px; }
+.bmi-screen .why > svg { color: var(--text-primary); }
+.bmi-dk-head { gap: 16px; margin: -4px 0 24px; }
+.bmi-dk-head .dk-header { margin-bottom: 0; flex: 1; }
+.bmi-screen .chips + .dk-cols { margin-top: 24px; }
+.dk-col.bmi-col { gap: 24px; }
 .mini-card { display: flex; flex-direction: column; gap: 14px; }
 .mini-card__head { justify-content: space-between; }
 

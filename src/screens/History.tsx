@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import {
   IconBodyScan, IconChevronDown, IconFileDownload, IconFileExport, IconPlus, IconRuler2, IconUser,
 } from '@tabler/icons-react';
-import { useStore, sortEntries, bmi, type Entry, type State } from '../lib/store';
+import { useStore, sortEntries, type Entry, type State } from '../lib/store';
 import { useRouter } from '../lib/router';
 import { useActions } from '../lib/actions';
 import {
@@ -15,6 +15,7 @@ import { MiniLineChart } from '../components/charts';
 import { Sheet, SheetHeader, toast } from '../components/overlays';
 import { PageHeader, SearchLauncher, StatSplit } from '../components/desktop';
 import { useDesktop } from '../lib/desktop';
+import { BmiCard } from './Bmi';
 
 type Tab = 'entries' | 'body';
 const TABS: { value: Tab; label: string }[] = [
@@ -214,23 +215,9 @@ function MonthSheet({ open, onClose, value, onPick, state }: { open: boolean; on
    Body stats
    ======================================================================= */
 
-const BMI_STOPS = [[13, 0], [18.5, 2.6 / 8.7], [25, 4.7 / 8.7], [30, 6.7 / 8.7], [40, 1]] as const;
-function bmiPos(v: number) {
-  for (let i = 1; i < BMI_STOPS.length; i++) {
-    const [b0, p0] = BMI_STOPS[i - 1], [b1, p1] = BMI_STOPS[i];
-    if (v <= b1) return p0 + ((Math.max(v, b0) - b0) / (b1 - b0)) * (p1 - p0);
-  }
-  return 1;
-}
-const bmiBand = (v: number) => (v < 18.5 ? 'Below healthy range' : v < 25 ? 'Healthy range' : v < 30 ? 'Above healthy range' : 'Well above healthy range');
-
 function BodyTab() {
   const { state } = useStore();
   const { addMeasurements } = useActions();
-  const unit = state.settings.unit;
-  const latest = sortEntries(state.entries).at(-1);
-  const kg = latest?.kg ?? state.profile.startKg;
-  const value = bmi(kg, state.profile.heightCm);
   const ms = state.measurements;
 
   const series = (k: 'bodyFat' | 'waist' | 'hips') => ms.filter((m) => m[k] != null).map((m) => ({ date: m.date, v: m[k]! }));
@@ -248,27 +235,7 @@ function BodyTab() {
   const waist = series('waist');
   const updated = ms.at(-1)?.date;
 
-  const bmiCard = (
-      <section className="card bmi-card">
-        <div className="row bmi-card__head">
-          <p className="t-label c-secondary">Body mass index</p>
-          <span className="pill-accent t-caption">{bmiBand(value)}</span>
-        </div>
-        <p className="t-display-l">{value.toFixed(1)}</p>
-        <div className="bmi-bar" aria-hidden>
-          <span /><span className={value >= 18.5 && value < 25 ? 'is-healthy' : ''} /><span /><span className="is-high" />
-          <i className="bmi-bar__marker" style={{ left: `${bmiPos(value) * 100}%` }} />
-        </div>
-        <div className="bmi-labels t-caption c-tertiary" aria-hidden>
-          <span style={{ left: `${BMI_STOPS[1][1] * 100}%` }}>18.5</span>
-          <span style={{ left: `${BMI_STOPS[2][1] * 100}%` }}>25</span>
-          <span style={{ left: `${BMI_STOPS[3][1] * 100}%` }}>30</span>
-        </div>
-        <p className="t-label c-secondary" style={{ marginTop: 10 }}>
-          Based on {fmtW(kg, unit)} and {fmtHeight(state.profile.heightCm, state.settings.heightUnit)}. BMI doesn’t tell the whole story. Waist and body fat add context.
-        </p>
-      </section>
-  );
+  const bmiCard = <BmiCard />;
   const measurementsList = (
       <section>
         <SectionHeader title="Measurements" meta={updated ? `Updated ${fmtShort(updated)}` : undefined} />
