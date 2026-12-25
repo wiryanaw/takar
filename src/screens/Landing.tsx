@@ -52,8 +52,8 @@ const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ b
 
 /* ---------- Pieces ---------- */
 
-function GoogleButton({ block = true }: { block?: boolean }) {
-  const { signIn, connecting } = useGoogleSignIn();
+function GoogleButton({ button, block = true }: { button: 'Hero' | 'Bottom'; block?: boolean }) {
+  const { signIn, connecting } = useGoogleSignIn(button);
   return (
     <Button
       kind="secondary" block={block} loading={connecting} onClick={signIn} className="btn--google lp-google"
@@ -91,7 +91,7 @@ function SectionHead({ eyebrow, title, subtitle, className = '' }: { eyebrow: st
 
 function Nav() {
   const [scrolled, setScrolled] = useState(false);
-  const { signIn } = useGoogleSignIn();
+  const { signIn } = useGoogleSignIn('Get started');
   useEffect(() => {
     const on = () => setScrolled(window.scrollY > 8);
     on();
@@ -148,7 +148,7 @@ function Hero() {
       </h1>
       <p className="lp-hero__sub t-body-l c-secondary lp-in" style={d(3)}>Weigh in once a day. Takar smooths out water, salt and sleep so you see where you are really heading.</p>
       <div className="lp-signin lp-in" style={d(4)}>
-        <GoogleButton />
+        <GoogleButton button="Hero" />
         <p className="t-caption c-tertiary">By continuing you agree to the Terms and the Privacy Policy.</p>
       </div>
       <div className="lp-in" style={d(5)}><Trust items={TRUST} /></div>
@@ -451,7 +451,7 @@ function Cta() {
           <h2 id="cta-title" className="lp-h1 lp-cta__title">Start your trend today.</h2>
           <p className="t-body-l c-secondary">One weigh in a day. No streaks, no judgement.</p>
           <div className="lp-signin">
-            <GoogleButton />
+            <GoogleButton button="Bottom" />
             <p className="t-caption c-secondary">By continuing you agree to the Terms and the Privacy Policy.</p>
           </div>
           <Trust items={TRUST.slice(0, 2)} />

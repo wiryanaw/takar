@@ -23,9 +23,9 @@ const POLICY_IDS: Record<string, string> = { 'What we collect': 'collect', 'How 
    ======================================================================= */
 
 const POLICY: { title: string; body: string }[] = [
-  { title: 'What we collect', body: 'Your Google name and email to create your account. The weights, measurements and notes you add. Your reminder time and settings. Basic device details so reminders and the app work properly. That’s all.' },
+  { title: 'What we collect', body: 'Your Google name and email to create your account. The weights, measurements and notes you add. Your reminder time and settings. Basic device details so reminders and the app work properly. On our website we count visits, sign in taps, new accounts and finished setups, with the site you came from, your country and the kind of device and browser. No cookies, and never linked to your account. That’s all.' },
   { title: 'How we use your data', body: 'To show your trend, recaps and goal progress, send the reminders you turn on, and keep your account secure. We look at anonymous, grouped usage numbers to improve Takar, never your individual entries.' },
-  { title: 'Who we share it with', body: 'Only the services that keep Takar running: Supabase, which stores your account and entries, and Google for sign in. Both work under strict contracts. They can’t use your data for anything else. We never sell your data.' },
+  { title: 'Who we share it with', body: 'Only the services that keep Takar running: Supabase, which stores your account and entries, Google for sign in, and Umami, which counts website visits and new sign ups. Umami never gets your name, email or entries. None of them can use your data for anything else. We never sell your data.' },
   { title: 'Your choices', body: 'Export everything as a CSV from Profile. Delete any entry. Turn reminders off at any time. Delete your account and all your data from Profile, Data, Delete all data.' },
   { title: 'How long we keep it', body: 'For as long as you have an account. When you delete something, it leaves the app right away and our backups within 30 days.' },
   { title: 'Contact us', body: 'Questions or requests? Email privacy@takar.app and we’ll reply within 30 days.' },
@@ -52,7 +52,7 @@ export function PrivacyPolicy() {
   if (desktop) {
     return (
       <main className="screen doc">
-        <PageHeader title="Privacy policy" subtitle="Last updated 14 December 2026" />
+        <PageHeader title="Privacy policy" subtitle="Last updated 25 December 2026" />
         <div className="dk-doc">
           <SectionNav items={POLICY_NAV} label="On this page" heading="On this page" />
           <div className="stack gap-24 dk-doc__body">{content}</div>
@@ -64,7 +64,7 @@ export function PrivacyPolicy() {
     <main className="screen doc">
       <StickyTop><NavBar title="Privacy policy" onBack={() => back('/profile')} /></StickyTop>
       <div className="pad stack gap-24 doc__body">
-        <p className="t-label c-secondary">Last updated 14 December 2026</p>
+        <p className="t-label c-secondary">Last updated 25 December 2026</p>
         {content}
       </div>
     </main>

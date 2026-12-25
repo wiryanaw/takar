@@ -10,6 +10,7 @@ import { toast } from '../components/overlays';
 import { sliceRange } from './Today';
 import { cloudEnabled } from '../lib/supabase';
 import { signInWithGoogle } from '../lib/cloud';
+import { trackStep } from '../lib/analytics';
 
 /* The welcome hero always shows the demo story, so a new person sees what Takar looks like with data. */
 function HeroStack() {
@@ -43,8 +44,8 @@ function HeroStack() {
   );
 }
 
-/** Google sign in, shared by Welcome and the landing page. */
-export function useGoogleSignIn() {
+/** Google sign in, shared by Welcome and the landing page, which names its button so taps can be counted. */
+export function useGoogleSignIn(button?: 'Get started' | 'Hero' | 'Bottom') {
   const { state, set } = useStore();
   const { go } = useRouter();
   const [connecting, setConnecting] = useState(false);
@@ -52,6 +53,7 @@ export function useGoogleSignIn() {
   const signIn = () => {
     if (connecting) return;
     setConnecting(true);
+    if (button) trackStep('Sign-in tap', { button });
     if (cloudEnabled) {
       // Real sign in: the page goes to Google and comes back; CloudSync loads the account.
       signInWithGoogle().catch(() => {

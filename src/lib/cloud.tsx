@@ -3,6 +3,7 @@ import type { User } from '@supabase/supabase-js';
 import { supabase } from './supabase';
 import { demoState, freshState, useStore, type Entry, type Measurement, type State } from './store';
 import { toast } from '../components/overlays';
+import { trackStep } from './analytics';
 
 /*
  * Cloud sync with Supabase.
@@ -118,6 +119,9 @@ async function push(uid: string, prev: CloudData | null, next: CloudData) {
 
 const SIGNING_IN = 'takar:signing-in';
 
+/** True while a trip to Google is under way, including the page load that comes back from it. */
+export const isSigningIn = () => sessionStorage.getItem(SIGNING_IN) === '1';
+
 /** Leaves for Google, then comes back to this page with ?code=… which Supabase swaps for a session. */
 export async function signInWithGoogle() {
   sessionStorage.setItem(SIGNING_IN, '1');
@@ -177,6 +181,7 @@ export function CloudSync() {
           const blank = freshState(user.email ?? '', fullName);
           next = { ...blank, profile: { ...blank.profile, avatar: meta.avatar_url || meta.picture || undefined }, session: 'onboarding' };
           clearSnap();
+          if (fresh) trackStep('New account');
         }
         synced.current = remote;
         uidRef.current = user.id;

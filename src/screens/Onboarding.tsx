@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
 import { signOutCloud } from '../lib/cloud';
+import { trackStep } from '../lib/analytics';
 import { IconBell } from '@tabler/icons-react';
 import { useStore, round1, PACE_KG, PACE_LABEL, type GoalType, type Pace, type Unit } from '../lib/store';
 import { useRouter } from '../lib/router';
@@ -85,6 +86,7 @@ export function Onboarding() {
       ...s, session: 'signedIn', onboarded: true,
       goal: skippedGoal || goalType === 'track' ? (goalType === 'track' ? { type: 'track', targetKg: round1(kg), pace } : null) : { type: goalType, targetKg: round1(target), pace },
     }));
+    trackStep('Setup finished');
     go('/today', { replace: true, dir: 'none' });
     toast(`Welcome to Takar, ${name.trim() || p.name}.`);
   };

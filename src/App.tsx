@@ -1,13 +1,14 @@
-import { useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ActionsCtx, type Actions } from './lib/actions';
 import { RouterProvider, useRouter } from './lib/router';
 import { StoreProvider, useStore } from './lib/store';
-import { CloudSync } from './lib/cloud';
+import { CloudSync, isSigningIn } from './lib/cloud';
+import { readTrackSwitch, trackVisit } from './lib/analytics';
 import { TabBar } from './components/TabBar';
 import { DesktopBrand, Dock, RouteModal } from './components/desktop';
 import { Logo } from './components/ui';
 import { isOverlayRoute, useDesktop } from './lib/desktop';
-import { Toaster } from './components/overlays';
+import { Toaster, toast } from './components/overlays';
 import { LogWeightSheet, MeasurementsSheet } from './screens/sheets';
 import { TODAY } from './lib/date';
 import { Welcome } from './screens/Welcome';
@@ -28,7 +29,6 @@ import { PrivacyPolicy, HelpFAQ } from './screens/Docs';
 /** Installed to the home screen: skip the marketing page and go straight to sign in. */
 const standalone = typeof window !== 'undefined' && (window.matchMedia?.('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone === true);
 
-
 function Shell() {
   const { state } = useStore();
   const { path, back } = useRouter();
@@ -37,6 +37,15 @@ function Shell() {
   const [measure, setMeasure] = useState(false);
   // Desktop: the page a modal route opens over (Search over Today, an entry over History).
   const lastPage = useRef(path.startsWith('/entry/') ? '/history' : '/today');
+
+  // A visit is a page load that opens on the landing page. Coming back from Google passes through
+  // it for a moment and signing out ends on it, so neither counts.
+  const [arrived] = useState(() => state.session === 'signedOut' && !standalone && !isSigningIn());
+  useEffect(() => {
+    const changed = readTrackSwitch();
+    if (changed) toast(changed === 'off' ? 'Visits from this browser won’t be counted.' : 'Visits from this browser are counted again.');
+    if (arrived) trackVisit();
+  }, [arrived]);
 
   const actions = useMemo<Actions>(() => ({
     logWeight: (date = TODAY) => setLog({ open: true, date }),
